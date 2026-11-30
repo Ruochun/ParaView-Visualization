@@ -20,6 +20,7 @@ from pathlib import Path
 
 from timing_report import generate_timing_report
 
+import paraview.simple as pv_simple
 from paraview.simple import *  # noqa: F401,F403 - ParaView scripts conventionally use this.
 
 
@@ -151,6 +152,9 @@ def _safe_set(proxy, name, value):
 
 def _reset():
     ResetSession()
+    # Preserve state/manifest cameras on the first render of every job.
+    # Mesh/CSV jobs and reset_camera=True still explicitly fit their camera.
+    pv_simple._DisableFirstRenderCameraReset()
 
 
 def _get_render_view():

@@ -102,6 +102,19 @@ state-based jobs:
 To customize a run, copy or edit the manifest and update the state paths,
 result directories, output names, frame rate, resolution, or camera settings.
 
+State jobs preserve the saved camera, including on the first render. ParaView's
+implicit first-render camera reset is disabled so framing does not depend on
+job order. Set `reset_camera: true` on a job to fit the current geometry, or use
+the job's `camera` settings to override the saved camera. Mesh and CSV jobs
+still fit their camera by default. For falling particles or other moving scenes,
+save a camera that covers the full motion; fitting the initial geometry alone
+may leave later motion outside the frame.
+
+The HopperSphereMeshedCylinder example job supplies a fixed camera covering
+the full motion in the current result series, including the initial column and
+the lower collection region. Update that job's `camera` if the simulation's
+extent changes, or remove it to use a newly saved state camera.
+
 ## GitHub Setup
 
 This local checkout is initialized on `main` with `origin` set to
